@@ -30,6 +30,15 @@ jobs:
           $tag = $env:GITHUB_REF.Replace('refs/tags/', '')
           go build -ldflags="-s -w -H windowsgui" -o "file-eraser.exe" main.go
 
+      - name: Install UPX
+        uses: crazy-max/ghaction-upx@v3
+        with:
+          install-only: true
+
+      - name: Compress executable with UPX
+        run: |
+          upx --best --lzma file-eraser.exe
+
       - name: Create Release
         id: create_release
         uses: actions/create-release@v1
